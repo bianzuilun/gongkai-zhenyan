@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卢舍那佛 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">佛</p>
+  <h1>卢舍那佛</h1>
+  <p class="sanskrit">Rocana</p>
+  <div class="prose"><h2>名号</h2>
+<p>卢舍那，梵语 Rocana，意思是光明遍照。汉地读《华严经》，常以卢舍那为莲华藏世界的教主。</p>
+<h2>缘起</h2>
+<p>东晋佛驮跋陀罗译《大方广佛华严经》（六十华严）、唐实叉难陀译《大方广佛华严经》（八十华严）都以卢舍那佛为说法之主。经中世界重重无尽，一一毛孔含刹海。</p>
+<h2>身相与流传</h2>
+<p>龙门石窟奉先寺的大佛，题名即卢舍那。汉地寺院讲法身、报身、应身时，常把卢舍那放在报身这一位，与释迦牟尼佛的应身对看。称念名号作「南无卢舍那佛」。</p><h2>卢舍那佛真言</h2><div class="related"><a href="../mantras/namo-rocana.html"><span class="kind">名号</span> 南无卢舍那佛</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

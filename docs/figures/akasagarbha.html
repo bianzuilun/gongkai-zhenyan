@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚空藏菩萨 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">菩萨</p>
+  <h1>虚空藏菩萨</h1>
+  <p class="sanskrit">Ākāśagarbha</p>
+  <div class="prose"><h2>名号</h2>
+<p>虚空藏，梵语 Ākāśagarbha。虚空是藏，比喻福德、智慧没有边际，能随人所需而流出。</p>
+<h2>缘起</h2>
+<p>姚秦佛陀耶舍译《虚空藏菩萨经》。经中虚空藏菩萨从西方来，以摩尼宝珠济众生愿，贫者得财，求智慧的人得聪明。</p>
+<h2>身相与流传</h2>
+<p>画像手持摩尼宝，或作宝剑。日本和汉地都有向虚空藏祈求记忆、总持的传统，所依即这部经。称念「南无虚空藏菩萨」。</p><h2>虚空藏菩萨真言</h2><div class="related"><a href="../mantras/namo-akasagarbha.html"><span class="kind">名号</span> 南无虚空藏菩萨</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
