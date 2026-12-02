@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尊胜佛顶 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">佛顶</p>
+  <h1>尊胜佛顶</h1>
+  <p class="sanskrit">Uṣṇīṣavijayā</p>
+  <div class="prose"><h2>名号</h2>
+<p>尊胜佛顶是佛顶陀罗尼里流传最广的一种。佛顶，指佛无见顶相上的这一类陀罗尼。藏地称尊胜佛母，画成白色女相，手持十字金刚杵。汉地更多时候直接称这则咒。</p>
+<h2>缘起</h2>
+<p>唐佛陀波利译《佛顶尊胜陀罗尼经》，大正藏 T967。</p>
+<p>释迦牟尼佛在世时，忉利天有一位天子，名善住。一天他忽然听见一个声音，说他的福报快要享尽：七日之后命终，先堕畜生道，再堕地狱受种种苦，然后投胎到卑贱的人家，如此接连受报。善住惊恐，赶去求帝释天。帝释入定观察，所见与那个声音相符，于是自己又赶去求佛。</p>
+<p>佛为帝释宣说这部经，传下佛顶尊胜陀罗尼。经里说，一切众生只要听闻、看见、诵持这则咒，就能蠲除恶业、不堕恶道。即便是畜生，身体碰到写有咒文的经幢的影子，也能得到这则咒的利益。善住依佛所说，连续持诵六日六夜，过去的罪业净除，增福增寿，并得到释迦牟尼佛摩顶授记。</p>
+<h2>身相与流传</h2>
+<p>经里还说，咒文写在幢上，幢影照到身，幢上落下的尘土沾到身，也能使人不堕恶道。唐以后各地因此建造尊胜经幢，成为汉地最常见的一种经幢。藏地则画尊胜佛母，白色女相，手持十字金刚杵。</p>
+<p>梵本是罽宾沙门佛陀波利在唐高宗时带到长安的。高宗一度想把经留在宫里，佛陀波利请回原本，与顺贞在西明寺译出，经才公开流通。本页咒文用他的译本。</p><h2>尊胜佛顶真言</h2><div class="related"><a href="../mantras/vijaya.html"><span class="kind">陀罗尼</span> 佛顶尊胜陀罗尼</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

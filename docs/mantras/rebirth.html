@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>往生咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">陀罗尼</p>
+  <h1>往生咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">南无阿弥多婆夜 哆他伽多夜</p><p class="la">namo amitabhaya tathagataya</p></div><div class="pline"><p class="zh">哆地夜他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">阿弥利都婆毗</p><p class="la">amritodbhave</p></div><div class="pline"><p class="zh">阿弥利哆 悉耽婆毗</p><p class="la">amrita-siddham bhave</p></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰帝</p><p class="la">amrita-vikrante</p></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰多 伽弥腻</p><p class="la">amrita-vikranta-gamini</p></div><div class="pline"><p class="zh">伽伽那 枳多迦利 娑婆诃</p><p class="la">gagana-kirta-kare svaha</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>刘宋求那跋陀罗译《拔一切业障根本得生净土神咒》，大正藏 T368。汉字用现在课诵的分句。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按刘宋求那跋陀罗译《拔一切业障根本得生净土神咒》记载，此咒用于：</p>
+<ul><li>佛住其顶：诵者阿弥陀佛常住其顶，日夜拥护，怨家不得其便。</li><li>现世安稳：现世常得安隐。</li><li>临终往生：临命终时任运往生。</li></ul></div></aside>
+  <aside class="sheet"><p class="block-label">缘起</p><div class="prose"><p>同书所附的传记说，龙树菩萨愿生极乐，梦中感得这则咒。</p></div></aside>
+  <p class="aliases">其他叫法 <span>往生净土神咒</span><span>拔一切业障根本得生净土陀罗尼</span></p>
+  <p class="meta">所属 <a href="../figures/amitabha.html">阿弥陀佛</a></p>
+  <div class="prose note"><p>全名「拔一切业障根本得生净土神咒」。刘宋求那跋陀罗译本收在大正藏 T368。课诵分句和藏经底本不完全一样，上面的汉字是现在念的十五句。</p>
+<p>罗马转写依释心传对这份课诵本的汉梵对读。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

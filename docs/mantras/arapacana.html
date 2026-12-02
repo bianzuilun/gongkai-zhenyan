@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文殊心咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">心咒</p>
+  <h1>文殊心咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">嗡 阿 惹 巴 扎 纳 谛</p><p class="la">om a ra pa ca na dhih</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>文殊心咒，汉藏公开持诵。罗马转写是 oṃ a ra pa ca na dhīḥ。八字真言见另一条。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>汉藏公开持诵的文殊心咒，用来祈求智慧。a ra pa ca na 是一组字母，dhīḥ 是种子字。</p></div></aside>
+  
+  <p class="aliases">其他叫法 <span>嗡阿惹巴扎纳谛</span><span>嗡啊惹巴扎纳地</span><span>arapacana</span></p>
+  <p class="meta">所属 <a href="../figures/manjushri.html">文殊菩萨</a></p>
+  <div class="prose note"><p>文殊菩萨公开持诵的心咒。a ra pa ca na 是一组字母，dhīḥ 是种子字。汉字是现在常见的记音。</p>
+<p>这和<a href="../mantras/manjushri-eight.html">文殊八字真言</a>不是同一条。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

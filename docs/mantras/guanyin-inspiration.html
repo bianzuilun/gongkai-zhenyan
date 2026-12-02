@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观音灵感真言 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">陀罗尼</p>
+  <h1>观音灵感真言</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">唵 嘛呢叭咪吽</p><p class="la">om mani-padme hum</p></div><div class="pline"><p class="zh">麻曷倪牙纳 积都特巴达</p><p class="la">maha-jnana cittotpada</p></div><div class="pline"><p class="zh">积特些纳 微达哩葛</p><p class="la">cittasya na vitarka</p></div><div class="pline"><p class="zh">萨而斡而塔 卜哩悉塔葛</p><p class="la">sarvartha bhuri-siddhaka</p></div><div class="pline"><p class="zh">纳补啰纳 纳卜哩丢忒班纳</p><p class="la">na purana na pratyutpanna</p></div><div class="pline"><p class="zh">哪麻嚧吉说啰耶 莎诃</p><p class="la">namo lokeshvaraya svaha</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字据《诸经日诵集要》十小咒。转写据释心传对这份课诵本的汉梵对读。这一版没有另写一部未经核对的经号。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>《诸经日诵集要》列在十小咒，题观音灵感真言，用来祈请观世音应声救护。开头六字即六字大明咒。</p></div></aside>
+  
+  <p class="aliases">其他叫法 <span>观音感应真言</span></p>
+  <p class="meta">所属 <a href="../figures/avalokitesvara.html">观世音菩萨</a></p>
+  <div class="prose note"><p>十小咒之一。开头六个字就是六字大明咒，后面还有一段，所以整则仍单独成条。</p>
+<p>汉字依《诸经日诵集要》，个别冷僻字改成现在课诵能认出的同音字。罗马转写依释心传对这份课诵本的汉梵对读。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

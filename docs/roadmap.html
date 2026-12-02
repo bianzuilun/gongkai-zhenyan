@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路线 · 公开真言</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="">
+<header class="top">
+  <a class="brand" href="index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="mantras/index.html">咒</a><a href="figures/index.html">佛菩萨</a><a href="guide.html">读法</a><a href="structure.html">结构</a><a href="roadmap.html" aria-current="page">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">路线</p>
+  <h1>怎么往下做</h1>
+  <div class="prose"><p>只做普传、公开结缘的咒。一条咒一个通行汉字读法，旁边必有罗马转写。咒和陀罗尼都不留空栏。不写传承对照，不写需要灌顶的观想和仪轨。</p>
+<h2>读者怎么逛</h2>
+<p>从咒的名字、佛菩萨进去。搜索查汉字、其他叫法和罗马转写。</p>
+<p>每一页两栏。汉字是课诵或经典里的记音。旁边是罗马转写。佛顶尊胜以佛陀波利本八十七句为准。</p>
+<h2>一条记录里有什么</h2>
+<p>咒名、类别（名号、心咒、陀罗尼）、所属佛菩萨、汉字、梵文标音、常见记音、出处、一段说明。佛菩萨页写这位是谁，并列出本站收的咒。</p>
+<h2>这一版</h2>
+<p>汉传课诵里的十小咒、大悲咒、心经咒、常见圣号，加上六字大明咒、文殊心咒、文殊八字真言、绿度母心咒、光明真言、佛顶尊胜陀罗尼。每条都有罗马转写。十小咒和大悲咒用释心传对课诵本的汉梵对读。尊胜咒对着佛陀波利本。</p>
+<h2>下一版</h2>
+<p>长咒与《大正藏》逐句校一次，异文写在出处里。同一条汉字如果另有一份公开的梵文复原，可以并列第二份转写，并写明对的是哪一本。</p>
+<h2>再往后</h2>
+<p>从 CBETA 抽出已经公开的陀罗尼经，生成草稿，人审过汉字和标音再发布。楞严咒放在这一步，不在手头没有对读本的时候整篇贴上。</p>
+<h2>不做</h2>
+<p>传承之间的读音对照、含糊记音检索、灌顶之后的本尊修法、观想次第、仪轨步骤、把民间功效写成定论。</p>
+<h2>仓库</h2>
+<p>正文在 `content/`。改完运行 `python3 scripts/build.py`，站点生成到 `docs/`。GitHub Pages 用 main 分支的 `/docs`。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

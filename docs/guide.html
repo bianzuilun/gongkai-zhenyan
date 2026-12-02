@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读法 · 公开真言</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="">
+<header class="top">
+  <a class="brand" href="index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="mantras/index.html">咒</a><a href="figures/index.html">佛菩萨</a><a href="guide.html" aria-current="page">读法</a><a href="structure.html">结构</a><a href="roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">读法</p>
+  <h1>汉字和罗马转写怎么一起读</h1>
+  <div class="prose"><p>一条咒在页上分两栏。咒和陀罗尼都有罗马转写，不留空栏。</p>
+<p>汉字是汉译经典或寺院课诵用来记音的字。这些字大多只记声音。</p>
+<p>罗马转写是同一条咒的梵文拉丁字母，写在汉字旁边。长音和点划去掉，ś、ṣ 写成 sh。名号的汉字是汉地称念的名字，转写是对应的梵文敬礼句。</p>
+<p>播放器和歌单里的转写经常只截一段，也会把不同译本揉在一起。本站的佛顶尊胜陀罗尼用佛陀波利译本的八十七句。那份歌词少了后半，又夹有后来译本才出现的「十地」一句，所以不拿来当正文。</p>
+<p>十小咒和大悲咒的转写，依据释心传对课诵本所作的汉梵对读。同一句汉字，别的复原会写成另一个梵文词。页上贴的是这份对读，出处写在正文里。</p>
+<p>本站只收公开结缘、在经典和课诵里能见到的咒。一条咒收一个通行汉字读法。咒文下面单列出处：经名、译者、大正藏或课诵本编号。转写若另有对读依据，也写在那里。需要灌顶的观想和仪轨不写在这里。</p>
+<p>页顶可以搜咒名、佛菩萨和罗马转写。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

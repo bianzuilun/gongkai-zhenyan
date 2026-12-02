@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消灾吉祥神咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">陀罗尼</p>
+  <h1>消灾吉祥神咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">曩谟三满哆 母驮喃 阿钵啰底 贺多舍 娑曩喃</p><p class="la">namah samanta-buddhanam apratihata-shasananam</p></div><div class="pline"><p class="zh">怛姪他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">唵 佉佉 佉呬 佉呬</p><p class="la">om kha kha khahi khahi</p></div><div class="pline"><p class="zh">吽吽</p><p class="la">hum hum</p></div><div class="pline"><p class="zh">入嚩啰 入嚩啰 钵啰入嚩啰 钵啰入嚩啰</p><p class="la">jvala jvala prajvala prajvala</p></div><div class="pline"><p class="zh">底瑟奼 底瑟奼</p><p class="la">tishtha tishtha</p></div><div class="pline"><p class="zh">瑟致哩 瑟致哩</p><p class="la">shtri shtri</p></div><div class="pline"><p class="zh">娑癹吒 娑癹吒</p><p class="la">sphat sphat</p></div><div class="pline"><p class="zh">扇底迦 室哩曳 娑嚩诃</p><p class="la">shantika shriye svaha</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐不空译《佛说炽盛光大威德消灾吉祥陀罗尼经》，大正藏 T963。汉字据《诸经日诵集要》。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐不空译《佛说炽盛光大威德消灾吉祥陀罗尼经》记载，此咒用于：</p>
+<ul><li>消灾：星宿失度、日月薄蚀、水火兵戈等灾变中，持诵以求息灭。</li><li>吉祥：咒末即是消灾、吉祥。</li></ul></div></aside>
+  
+  <p class="aliases">其他叫法 <span>炽盛光消灾咒</span></p>
+  <p class="meta">所属 <a href="../figures/tejorashi.html">炽盛光佛</a></p>
+  <div class="prose note"><p>十小咒之一。出自不空译《佛说炽盛光大威德消灾吉祥陀罗尼经》，大正藏 T963。汉字依《诸经日诵集要》，罗马转写依释心传对这份课诵本的汉梵对读。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

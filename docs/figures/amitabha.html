@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿弥陀佛 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">佛</p>
+  <h1>阿弥陀佛</h1>
+  <p class="sanskrit">Amitābha</p>
+  <div class="prose"><h2>名号</h2>
+<p>阿弥陀，梵语 Amitābha，意译无量光。同名的 Amitāyus 译无量寿。汉地多把无量光、无量寿看成同一位佛的两个名号，西方极乐世界的教主。</p>
+<h2>缘起</h2>
+<p>《无量寿经》说，过去世有一位比丘名法藏，在世自在王佛前发四十八愿，愿自己成佛时国土清净，凡称其名、至心愿生的人都能往生，不复退堕。愿满成佛，名阿弥陀。</p>
+<p>鸠摩罗什译《佛说阿弥陀经》说，其国七宝池、八功德水，诸上善人聚会一处。执持名号，一日至七日一心不乱，临终佛与圣众现在其前。</p>
+<h2>身相与流传</h2>
+<p>汉传净土宗以称念「南无阿弥陀佛」为行门。观世音、大势至是两位胁侍，合称西方三圣。课诵里还有往生咒，以及圣无量寿决定光明王陀罗尼。</p><h2>阿弥陀佛真言</h2><div class="related"><a href="../mantras/namo-amitabha.html"><span class="kind">名号</span> 南无阿弥陀佛</a><a href="../mantras/infinite-life.html"><span class="kind">陀罗尼</span> 圣无量寿决定光明王陀罗尼</a><a href="../mantras/rebirth.html"><span class="kind">陀罗尼</span> 往生咒</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

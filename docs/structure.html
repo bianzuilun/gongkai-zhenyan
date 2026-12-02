@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>结构 · 公开真言</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="">
+<header class="top">
+  <a class="brand" href="index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="mantras/index.html">咒</a><a href="figures/index.html">佛菩萨</a><a href="guide.html">读法</a><a href="structure.html" aria-current="page">结构</a><a href="roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">结构</p>
+  <h1>条目结构</h1>
+  <div class="prose"><p>以后新增的咒、佛菩萨都按这一页。样本是尊胜佛顶，和它下面的佛顶尊胜陀罗尼。其余条目还没有补齐，先不要照着旧页写。</p>
+<h2>一则咒</h2>
+<p>固定顺序，没有的那一栏就不出现。</p>
+<p>1. 汉字、罗马转写。两栏对照。转写只用拉丁字母，不在下面再贴一整段带变音符号的梵文。<br>2. 出处。经名、译者、大正藏或课诵本编号。汉字和转写若不是同一本，写明各对着哪一本。<br>3. 作用。先写「按某经记载」，再列条目。写的是经里怎么说，不写成修法步骤。<br>4. 缘起。经里有故事才写，并标明这是佛说经里的经过。没有故事就空着。<br>5. 其他叫法。俗名、异名放这里。<br>6. 所属佛菩萨。<br>7. 版本。只留断句、异文这种话。出处、作用、缘起不要在这里再讲一遍。</p>
+<h2>一位佛菩萨</h2>
+<p>正文用这几个小标题，没有内容的标题不写。</p>
+<p>1. 名号。这个名字指谁，汉地、藏地各怎么称呼。<br>2. 缘起或身世。开头写出处。佛说经写译者、经名、编号。伏藏和传承史写书名、托名和成书时代。接着讲事情。<br>3. 身相与流传。认像、道场、传到汉地的经过。<br>4. 名字加「真言」。这一栏由页面自动列出，不要写成「这里的咒」。</p>
+<p>化身不全的，点明有这一说、写出出处即可，不为了补全再开新页。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

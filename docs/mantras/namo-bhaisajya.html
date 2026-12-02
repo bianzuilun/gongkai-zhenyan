@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南无消灾延寿药师佛 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">名号</p>
+  <h1>南无消灾延寿药师佛</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">南无消灾延寿药师佛</p><p class="la">namo bhaishajyaguru-vaiduryaprabharajaya</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉地课诵通称。所依为唐玄奘译《药师琉璃光如来本愿功德经》，大正藏 T450。全称咒语见药师灌顶真言。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐玄奘译《药师琉璃光如来本愿功德经》记载，称念此名号用于：</p>
+<ul><li>除病苦：为病人称药师佛名号，病苦可得安稳。</li><li>离恶趣：临终称名，不堕恶趣。</li></ul></div></aside>
+  <aside class="sheet"><p class="block-label">缘起</p><div class="prose"><p>经中说，药师佛因地发十二大愿，愿众生得医药、饮食、安乐，无依的人有归处，病苦得以解除。成佛后住东方净琉璃世界。</p></div></aside>
+  <p class="aliases">其他叫法 <span>南无药师琉璃光如来</span><span>药师佛</span></p>
+  <p class="meta">所属 <a href="../figures/bhaisajya.html">药师佛</a></p>
+  <div class="prose note"><p>汉地寺院常称的药师佛名号。罗马转写展开的是经中的名：药师、琉璃、光、王。课诵里的全称咒语见<a href="../mantras/bhaisajya-dharani.html">药师灌顶真言</a>。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

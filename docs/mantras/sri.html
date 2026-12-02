@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>善天女咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">陀罗尼</p>
+  <h1>善天女咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">南无佛陀</p><p class="la">namo buddhaya</p></div><div class="pline"><p class="zh">南无达摩</p><p class="la">namo dharmaya</p></div><div class="pline"><p class="zh">南无僧伽</p><p class="la">namah samghaya</p></div><div class="pline"><p class="zh">南无室利 摩诃提鼻耶</p><p class="la">namah shri-maha-deviye</p></div><div class="pline"><p class="zh">怛你也他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">波利富楼那 遮利</p><p class="la">om pari-purana-care</p></div><div class="pline"><p class="zh">三曼陀 达舍尼</p><p class="la">samanta-darshane</p></div><div class="pline"><p class="zh">摩诃毗诃罗伽帝</p><p class="la">maha-vihara-gate</p></div><div class="pline"><p class="zh">三曼陀毗尼伽帝</p><p class="la">samanta-vidhana-gate</p></div><div class="pline"><p class="zh">摩诃迦利野 波祢波啰波祢</p><p class="la">maha-karya-prati-prapane</p></div><div class="pline"><p class="zh">萨利嚩栗他 三曼陀 修钵黎帝 富隶那</p><p class="la">sarvartha-samanta-su-prati-purine</p></div><div class="pline"><p class="zh">阿利那 达摩帝</p><p class="la">a-yatna-dharmate</p></div><div class="pline"><p class="zh">摩诃毗鼓毕帝</p><p class="la">maha-vikurvite</p></div><div class="pline"><p class="zh">摩诃弥勒帝</p><p class="la">maha-maitrite</p></div><div class="pline"><p class="zh">娄簸僧祗帝 醯帝</p><p class="la">upa-sam-hite hite</p></div><div class="pline"><p class="zh">簁僧祗醯帝</p><p class="la">su-sam-grihite</p></div><div class="pline"><p class="zh">三曼陀阿他阿㝹婆罗尼</p><p class="la">samanta-artha-anu-palane</p></div><div class="pline"><p class="zh">娑嚩诃</p><p class="la">svaha</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐义净译《金光明最胜王经》大吉祥天女品，大正藏 T665。汉字据《诸经日诵集要》。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐义净译《金光明最胜王经 · 大吉祥天女品》记载，此咒用于：</p>
+<ul><li>增益资财：吉祥天女说，读诵此经的人，她与眷属供给衣食资财。</li><li>护持：护持国土与诵经的人。</li></ul></div></aside>
+  <aside class="sheet"><p class="block-label">缘起</p><div class="prose"><p>《金光明最胜王经》中，大吉祥天女在佛前说下这则陀罗尼，并说自己护持读诵此经的人。</p></div></aside>
+  <p class="aliases">其他叫法 <span>大吉祥天女咒</span><span>善女天咒</span></p>
+  <p class="meta">所属 <a href="../figures/lakshmi.html">大吉祥天女</a></p>
+  <div class="prose note"><p>汉字依《诸经日诵集要》。咒末的娑嚩诃，有的课诵本不念出，转写仍按梵文句保留。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

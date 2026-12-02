@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>药师佛 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">佛</p>
+  <h1>药师佛</h1>
+  <p class="sanskrit">Bhaiṣajyaguru</p>
+  <div class="prose"><h2>名号</h2>
+<p>药师佛，梵语 Bhaiṣajyaguru，全称药师琉璃光如来，是东方净琉璃世界的教主。琉璃光，说的是他的身光如净琉璃，内外明澈。</p>
+<h2>缘起</h2>
+<p>唐玄奘译《药师琉璃光如来本愿功德经》说，他在因地发十二大愿：使众生得饮食、得医药、得安乐，使无依的人得到归处，使破戒的人还得清净，使病苦得以解除。义净另译《药师琉璃光七佛本愿功德经》，在药师之前更列六佛。</p>
+<h2>身相与流传</h2>
+<p>寺院日常称念的，多是玄奘本这一位，名号作「南无消灾延寿药师佛」。十小咒里的药师灌顶真言，先称他的全名，再诵短咒。</p><h2>药师佛真言</h2><div class="related"><a href="../mantras/namo-bhaisajya.html"><span class="kind">名号</span> 南无消灾延寿药师佛</a><a href="../mantras/bhaisajya-dharani.html"><span class="kind">陀罗尼</span> 药师灌顶真言</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
