@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金刚萨埵百字明 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">陀罗尼</p>
+  <h1>金刚萨埵百字明</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">唵 跋折啰 萨埵三摩耶 么奴波逻耶</p><p class="la">om vajrasattva samayam anupalaya</p></div><div class="pline"><p class="zh">跋折啰萨埵哆吠奴乌播底瑟吒</p><p class="la">vajrasattvatvenopatishtha</p></div><div class="pline"><p class="zh">涅哩茶乌铭婆嚩</p><p class="la">dridho me bhava</p></div><div class="pline"><p class="zh">素睹沙揄铭婆嚩</p><p class="la">sutoshyo me bhava</p></div><div class="pline"><p class="zh">阿努啰讫睹婆铭缚 素补使榆铭婆嚩</p><p class="la">anurakto me bhava suposhyo me bhava</p></div><div class="pline"><p class="zh">萨婆悉地 含铭般啰野绰</p><p class="la">sarvasiddhim me prayaccha</p></div><div class="pline"><p class="zh">萨婆羯磨 素遮铭</p><p class="la">sarvakarmasu ca me</p></div><div class="pline"><p class="zh">质多 失唎耶</p><p class="la">cittam shreyah</p></div><div class="pline"><p class="zh">句嚧 吽 呵呵呵呵护</p><p class="la">kuru hum ha ha ha ha hoh</p></div><div class="pline"><p class="zh">薄伽梵 萨婆怛他揭多 跋折啰 么迷闷遮</p><p class="la">bhagavan sarva tathagata vajra ma me munca</p></div><div class="pline"><p class="zh">跋折哩婆嚩</p><p class="la">vajri bhava</p></div><div class="pline"><p class="zh">摩诃三摩耶萨埵阿</p><p class="la">mahasamayasattva ah</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐金刚智译《金刚顶瑜伽中略出念诵经》卷第二，大正藏 T866。经中称为「一切如来大乘阿毗三摩耶百字密语」。汉字依该本，略去句中夹注的汉译。同咒亦见不空译 T865。梵文转写用通行的百字明本。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《金刚顶瑜伽中略出念诵经》所说，此咒用于：</p>
+<ul><li>坚固自身：诵百字密语，令观想的自身与金刚萨埵相应而不退失。</li><li>忏悔净障：藏传四加行里，以此咒忏悔违犯三昧耶的过失。</li></ul></div></aside>
+  
+  <p class="aliases">其他叫法 <span>百字明</span><span>金刚萨埵百字咒</span><span>百字密语</span><span>om vajrasattva samaya</span></p>
+  <p class="meta">所属 <a href="../figures/vajrasattva.html">金刚萨埵</a></p>
+  <div class="prose note"><p>百字明是这一咒的通行叫法，取它约一百个音节。汉字按 T866 的原样，句间夹注的汉译已经略去，所以读起来比藏地的念法生一些。</p>
+<p>译文取意：「金刚萨埵，请依你的三昧耶守护我；请以金刚萨埵的身份现前；请为我坚固；请令我欢喜、令我满足；请慈爱我；请赐我一切悉地；在一切事业中令我善心。吽。哈哈哈哈斛。世尊，一切如来金刚，请不要舍弃我。请成为金刚，大三昧耶萨埵，阿。」</p>
+<p>藏地通行本第五、六句的次序与 T866 略有不同，意思不变。本站只列咒文，四加行的观想和仪轨不写。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

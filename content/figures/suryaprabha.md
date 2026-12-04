@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 日
 sanskrit: Sūryaprabha
 summary: 药师佛的上首胁侍
+birthday: 十一月十九
 ---
 
 ## 名号

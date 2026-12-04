@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金刚萨埵 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">菩萨</p>
+  <h1>金刚萨埵</h1>
+  <p class="sanskrit">Vajrasattva</p>
+  <div class="prose"><h2>名号</h2>
+<p>金刚萨埵，梵语 Vajrasattva，藏语称多杰森巴，意为金刚勇识。密教金刚部的主尊，在《金刚顶经》一系里，是承接大日如来教令、住持金刚界法门的一位。</p>
+<h2>缘起</h2>
+<p>唐金刚智译《金刚顶瑜伽中略出念诵经》卷第二，大正藏 T866。经中修瑜伽的人先受灌顶，观自身与金刚萨埵相应，诵「百字密语」令自身坚固。汉文作「唵 跋折啰 萨埵三摩耶 么奴波逻耶……」，每一句下附汉译，如「金刚萨埵三摩耶愿守护我」。百字明见<a href="../mantras/vajrasattva-hundred.html">金刚萨埵百字明</a>。</p>
+<p>同咒也见于不空译《金刚顶一切如来真实摄大乘现证大教王经》，大正藏 T865。汉传课诵本不收这一则，它在藏传里是四加行之一，用作忏悔和净障。</p>
+<h2>身相与流传</h2>
+<p>藏地画像多作白色身，右手当胸持金刚杵，左手持铃置胯，与佛母双运的形相属于修法部分，本站不写。</p>
+<p>汉地寺院很少单设金刚萨埵殿。它的名号在这几年随藏传法会的传布才被更多人知道。称念、持诵的场合多在藏传的忏悔仪轨里。</p>
+<p>汉传没有为金刚萨埵单立圣诞日。藏传也没有固定的年度诞辰，多在藏历十五、萨嘎月（四月初八至十五）的金刚萨埵法会里共修。</p><h2>金刚萨埵真言</h2><div class="related"><a href="../mantras/vajrasattva-hundred.html"><span class="kind">陀罗尼</span> 金刚萨埵百字明</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

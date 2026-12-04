@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 树
 sanskrit: Nāgārjuna
 summary: 中观的论师
+birthday: 七月廿四
 ---
 
 ## 名号

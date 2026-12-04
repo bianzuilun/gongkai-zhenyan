@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 药
 sanskrit: Bhaiṣajyarāja
 summary: 法华经中燃身供佛的菩萨
+birthday: 四月廿八
 ---
 
 ## 名号

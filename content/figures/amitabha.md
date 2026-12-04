@@ -6,6 +6,7 @@ kind: 佛
 seal: 弥
 sanskrit: Amitābha
 summary: 西方极乐世界教主
+birthday: 十一月十七
 ---
 
 ## 名号

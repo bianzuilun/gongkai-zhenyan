@@ -6,6 +6,7 @@ kind: 佛
 seal: 灯
 sanskrit: Dīpaṃkara
 summary: 为释迦授记的过去佛
+birthday: 八月廿二
 ---
 
 ## 名号

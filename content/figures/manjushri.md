@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 殊
 sanskrit: Mañjuśrī
 summary: 大智
+birthday: 四月初四
 ---
 
 ## 名号

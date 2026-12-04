@@ -6,6 +6,7 @@ kind: 佛
 seal: 药
 sanskrit: Bhaiṣajyaguru
 summary: 东方净琉璃世界教主
+birthday: 九月三十
 ---
 
 ## 名号

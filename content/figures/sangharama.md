@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 蓝
 sanskrit: ""
 summary: 汉地寺院以关羽为护法
+birthday: 五月十三
 ---
 
 ## 名号

@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 藏
 sanskrit: Kṣitigarbha
 summary: 地狱不空，誓不成佛
+birthday: 七月三十
 ---
 
 ## 名号

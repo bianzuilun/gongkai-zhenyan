@@ -263,6 +263,14 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
+.bday {
+  margin: 0.55rem 0 0;
+  color: var(--cinnabar);
+  font-family: "Avenir Next", "PingFang SC", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
 .mantra-text {
   margin: 1.6rem 0;
   padding: 1.2rem 1.15rem 1.2rem 1.2rem;

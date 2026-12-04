@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 勒
 sanskrit: Maitreya
 summary: 当来下生的菩萨
+birthday: 正月初一
 ---
 
 ## 名号

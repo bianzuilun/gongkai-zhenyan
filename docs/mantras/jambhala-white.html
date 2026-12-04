@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白财神心咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">心咒</p>
+  <h1>白财神心咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">嗡 巴玛 卓达 阿雅 藏巴拉 舍达 吽 呸</p><p class="la">om padma krodha arya jambhala hridaya hum phat</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>藏传财神法里通行的白财神心咒，梵文作 oṃ padma krodha ārya jambhala hṛdaya hūṃ phaṭ。汉字是藏地汉译的通行记音「嗡 巴玛 卓达 阿雅 藏巴拉 舍达 吽 呸」。这一则不收在汉译大藏经的财神类经典里，出处是藏传的传承。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>藏传财神修法里，白财神心咒用于：</p>
+<ul><li>息灾除贫：白财神以息灾、除贫、治病为人所称。</li><li>护持修行：配合布施与供养，令修行者资粮不缺。</li></ul>
+<p>这一则的观想、供养和仪轨属于需要传承的修法，本站不写。</p></div></aside>
+  
+  <p class="aliases">其他叫法 <span>白财神咒</span><span>巴玛 卓达 阿雅 藏巴拉</span><span>om padma krodha arya dzambhala</span></p>
+  <p class="meta">所属 <a href="../figures/jambhala-white.html">白财神</a></p>
+  <div class="prose note"><p>白财神，藏语称藏拉嘎波。传统说是观音的大悲化现：阿底峡见贫病的人无力救助而悲泣，观音落泪，化出这一尊。</p>
+<p>咒里的「巴玛 卓达」是 padma krodha，莲花忿怒；「阿雅」是 ārya，圣。和黄财神相比，这一则前面多了这两段。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

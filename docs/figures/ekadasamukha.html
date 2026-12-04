@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十一面观音 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html">咒</a><a href="../figures/index.html" aria-current="page">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="narrow">
+  <p class="kicker">菩萨</p>
+  <h1>十一面观音</h1>
+  <p class="sanskrit">Ekādaśamukha</p>
+  <div class="prose"><h2>名号</h2>
+<p>十一面观音，梵语 Ekādaśamukha，全称十一面观自在菩萨。观世音的化身之一，以十一面、大悲咒护持众生。</p>
+<h2>缘起</h2>
+<p>唐玄奘译《十一面神咒心经》，大正藏 T1071。经中观自在对佛说，他有神咒心名十一面，是十一俱胝诸佛所说。过去殑伽沙劫前，佛名百莲华眼无障碍顶炽盛功德光王如来，他当时作大仙人，从佛受得此咒，得咒时见十方佛，证无生法忍。</p>
+<p>经中说，每晨朝如法清净念诵一百八遍，现身得十种胜利：身常无病、为十方诸佛摄受、财宝衣食受用无尽、能伏怨敌、令诸尊贵恭敬、蛊毒鬼魅不能中伤、刀杖不能害、水不能溺、火不能烧、终不横死。又得四种功德：临终见佛、不堕恶趣、不因险厄而死、得生极乐世界。</p>
+<h2>身相与流传</h2>
+<p>经中详记造像：以白栴檀刻像，长一搩手半，左手执红莲花与军持，展右臂挂数珠，作施无畏手。十一面，当前三面慈悲，左边三面瞋怒，右边三面白牙上出，后一面暴恶大笑，顶上一面作佛面。诸头冠中皆作佛身。</p>
+<p>汉地寺院的千手观音殿里，常以此像为原形之一。根本神咒见<a href="../mantras/ekadasamukha.html">十一面神咒</a>。</p>
+<p>十一面观音是观世音的化身，汉地不另立诞辰，随观世音二月十九、六月十九、九月十九三日纪念。</p><h2>十一面观音真言</h2><div class="related"><a href="../mantras/ekadasamukha.html"><span class="kind">陀罗尼</span> 十一面神咒</a></div></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

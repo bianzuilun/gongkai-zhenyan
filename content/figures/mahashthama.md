@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 势
 sanskrit: Mahāsthāmaprāpta
 summary: 以念佛心入无生忍
+birthday: 七月十三
 ---
 
 ## 名号

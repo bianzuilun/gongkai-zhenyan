@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 月
 sanskrit: Candraprabha
 summary: 药师佛的上首胁侍
+birthday: 八月十五
 ---
 
 ## 名号

@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 韦
 sanskrit: Skanda
 summary: 寺院的护法
+birthday: 六月初三
 ---
 
 ## 名号

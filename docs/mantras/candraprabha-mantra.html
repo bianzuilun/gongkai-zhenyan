@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月光菩萨心咒 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">心咒</p>
+  <h1>月光菩萨心咒</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">深低帝屠苏吒</p><p class="la">shen di di tu su zha</p></div><div class="pline"><p class="zh">阿若密帝乌都吒</p><p class="la">a ruo mi di wu du zha</p></div><div class="pline"><p class="zh">深耆吒</p><p class="la">shen qi zha</p></div><div class="pline"><p class="zh">波赖帝吒</p><p class="la">bo lai di zha</p></div><div class="pline"><p class="zh">耶弥若吒乌都吒</p><p class="la">ye mi ruo zha wu du zha</p></div><div class="pline"><p class="zh">拘罗帝吒耆摩吒</p><p class="la">ju luo di zha qi mo zha</p></div><div class="pline"><p class="zh">娑婆诃</p><p class="la">suo po he</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>《日光菩萨月光菩萨陀罗尼》，大正藏 T1160，题注「此咒出观世音菩萨大悲心陀罗尼经」。月光菩萨一段的汉字作「深低帝屠苏吒 阿若密帝乌都吒 深耆吒 波赖帝吒 耶弥若吒乌都吒 拘罗帝吒耆摩吒 娑婆诃」。此咒现存汉译本无梵文，CBETA 亦不附梵字，下面的罗马字母是依汉字记音的音读转写，不是梵文还原。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按 T1160 记载，诵此咒用于：</p>
+<ul><li>除障除病：咒中说，此咒是过去四十恒河沙诸佛所说，为诸行人作拥护，除一切障难、一切恶病痛，成就诸善法，远离一切怖畏。</li><li>系线：诵五遍，取五色线作咒索，系在痛处。</li></ul></div></aside>
+  
+  <p class="aliases">其他叫法 <span>月光菩萨咒</span><span>月光陀罗尼</span></p>
+  <p class="meta">所属 <a href="../figures/candraprabha.html">月光菩萨</a></p>
+  <div class="prose note"><p>这一则是《千手千眼观世音菩萨广大圆满无碍大悲心陀罗尼经》里，月光菩萨为诵大悲咒的人所说的护持咒。日光菩萨另有一则，排列在它前面。</p>
+<p>T1160 没有梵本，历代也没有通行的梵文复原，所以右边的罗马字母只按汉字读音记，不能当作梵语读。要听汉传课诵的念法，以汉字为准。</p>
+<p>T1160 底本是日本贞享三年净严校订本，末尾有校记。异文里「波赖帝吒」有时作「波赖帝」。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

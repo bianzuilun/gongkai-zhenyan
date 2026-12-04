@@ -6,6 +6,7 @@ kind: 佛
 seal: 释
 sanskrit: Śākyamuni
 summary: 此土教主，本师
+birthday: 四月初八
 ---
 
 ## 名号

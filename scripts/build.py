@@ -126,7 +126,7 @@ def page(title, depth, current, body, extra_head=""):
     base = "../" * depth
     nav = [
         ("mantras/index.html", "咒", "mantras"),
-        ("figures/index.html", "佛菩萨", "figures"),
+        ("figures/index.html", "佛菩萨与护法", "figures"),
         ("guide.html", "读法", "guide"),
         ("structure.html", "结构", "structure"),
         ("roadmap.html", "路线", "roadmap"),
@@ -258,11 +258,13 @@ def figure_page(fig, mantras):
     )
     block = f'<h2>{html.escape(fig["title"])}真言</h2><div class="related">{links}</div>' if links else ""
     sans = f'<p class="sanskrit">{html.escape(fig["sanskrit"])}</p>' if fig.get("sanskrit") else ""
+    bday = fig.get("birthday", "").strip()
+    bday_html = f'\n  <p class="bday">圣诞 {html.escape(bday)}（农历）</p>' if bday else ""
     body = f"""
 <main class="page"><article class="narrow">
   <p class="kicker">{html.escape(fig.get("kind", "佛菩萨"))}</p>
   <h1>{html.escape(fig["title"])}</h1>
-  {sans}
+  {sans}{bday_html}
   <div class="prose">{render_md(fig["_body"], 1)}{block}</div>
 </article></main>
 """
@@ -355,7 +357,6 @@ def main():
             f'<span><strong>{html.escape(f["title"])}</strong>'
             f'<span>{html.escape(f["summary"])}</span></span></a>'
         )
-
     home = f"""
 <main>
   <div class="wrap hero">
@@ -365,7 +366,7 @@ def main():
       <span class="seal">今</span>
       <span><span class="kind">今日</span><strong class="row-title"></strong><p></p></span>
     </a>
-    <p class="section-label">从佛菩萨走进去</p>
+    <p class="section-label">从佛菩萨、护法走进去</p>
     <div class="seals">{''.join(seals)}</div>
     {groups_html(0)}
   </div>
@@ -396,20 +397,31 @@ def main():
 """
     write("mantras/index.html", page("全部公开咒", 1, "mantras", list_body))
 
-    fig_rows = []
+    fig_rows = {}
     for f in figures:
         n = sum(1 for m in mantras if m.get("figure") == f["slug"])
-        fig_rows.append(
+        kind = f.get("kind", "佛菩萨")
+        fig_rows.setdefault(kind, []).append(
             f'<a class="seal-card" href="{f["slug"]}.html">'
             f'<span class="seal">{html.escape(f.get("seal", f["title"][:1]))}</span>'
             f'<span><strong>{html.escape(f["title"])}</strong>'
             f'<span>{html.escape(f["summary"])} · {n} 条</span></span></a>'
         )
-    write("figures/index.html", page("佛菩萨", 1, "figures", f"""
+    kind_order = ["佛", "菩萨", "佛顶", "法", "护法", "天女", "天王", "财神"]
+    groups = []
+    for kind in kind_order:
+        if kind not in fig_rows:
+            continue
+        groups.append(
+            f'<p class="section-label">{html.escape(kind)}</p>'
+            f'<div class="seals">{"".join(fig_rows[kind])}</div>'
+        )
+    write("figures/index.html", page("佛菩萨与护法", 1, "figures", f"""
 <main class="page"><div class="wrap">
-  <p class="kicker">佛菩萨</p>
+  <p class="kicker">佛菩萨与护法</p>
   <h1>从一位走进去</h1>
-  <div class="seals" style="margin-top:1.4rem">{''.join(fig_rows)}</div>
+  <p class="lede">咒所属的佛、菩萨，以及同列在这些咒里的护法、天众、财神。</p>
+  {''.join(groups)}
 </div></main>
 """))
 

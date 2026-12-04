@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 贤
 sanskrit: Samantabhadra
 summary: 大行，十大愿王
+birthday: 二月廿一
 ---
 
 ## 名号

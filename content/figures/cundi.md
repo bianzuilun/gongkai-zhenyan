@@ -6,6 +6,7 @@ kind: 菩萨
 seal: 准
 sanskrit: Cundī
 summary: 七俱胝佛母
+birthday: 三月十六
 ---
 
 ## 名号
