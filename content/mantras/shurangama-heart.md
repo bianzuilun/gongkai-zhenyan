@@ -6,7 +6,7 @@ order: 47
 figure: shakyamuni
 summary: 《大佛顶首楞严经》所载咒心
 source: |
-  唐般剌密帝译《大佛顶如来密因修证了义诸菩萨万行首楞严经》卷七，大正藏 T945。此处依汉传课诵通行本记音，罗马字按通行梵文复原对读。
+  唐般剌密帝译《大佛顶如来密因修证了义诸菩萨万行首楞严经》卷七，大正藏 T945。此处依汉传课诵通行本记音，罗马字是本站此前采用的对读版本，原始复原来源尚未记录。另有[对读资料](https://chulangnghiem.com/wp-content/uploads/2017/08/mahapratyangira.pdf)将「跋阇啰陀唎」写作 vajra-dhare，版本间字形有差异。
 use: |
   《楞严经》卷七称楞严咒为咒心，叙述其护念与除障意义。
 aliases:

@@ -407,13 +407,18 @@ a { color: inherit; }
   .mantra-block { grid-template-columns: 1fr; }
   .pline { display: block; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
   .top {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "brand nav"
-      "search search";
+      "brand"
+      "nav"
+      "search";
+    gap: 0.45rem;
+    padding: 0.65rem 1.2rem;
   }
   .brand { grid-area: brand; }
-  .nav { grid-area: nav; }
+  .nav { grid-area: nav; justify-content: flex-start; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: center; }
+  .nav a, .theme { white-space: nowrap; }
+  .brand small { display: inline; margin-left: 0.7rem; }
   .search { grid-area: search; width: 100%; }
   .row { grid-template-columns: 4.6rem 1fr; }
   .who { display: none; }

@@ -10,7 +10,9 @@
     .then(function (data) { items = data; });
 
   function norm(s) {
-    return (s || "").toLowerCase().replace(/\s+/g, "");
+    return Array.from((s || "").toLowerCase().normalize("NFKC"), function (char) {
+      return window.traditionalToSimplified[char] || char;
+    }).join("").replace(/\s+/g, "");
   }
 
   function render(list) {

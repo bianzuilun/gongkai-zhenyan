@@ -163,6 +163,7 @@ try {{
 </header>
 {body}
 <footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="{base}assets/chinese-variants.js"></script>
 <script src="{base}assets/search.js"></script>
 <script>
 (function () {{
@@ -289,6 +290,7 @@ def main():
     (DOCS / "assets").mkdir()
     shutil.copy(SRC / "site.css", DOCS / "assets" / "site.css")
     shutil.copy(SRC / "search.js", DOCS / "assets" / "search.js")
+    shutil.copy(SRC / "chinese-variants.js", DOCS / "assets" / "chinese-variants.js")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
 
     figures = load_dir("figures")
