@@ -227,18 +227,29 @@ def mantra_page(m, figures):
             f'<div class="prose">{render_md(text, 1)}</div></aside>'
         )
 
+    alternate = ""
+    if m.get("alternate_text") and m.get("alternate_roman"):
+        alternate = (
+            '<h2 class="version-title">藏传诵读本 · 药师佛心咒</h2>'
+            '<div class="mantra-block"><p class="block-label">汉字记音</p>'
+            '<p class="block-label">罗马字记音</p><div class="pline">'
+            f'<p class="zh">{html.escape(m["alternate_text"])}</p>'
+            f'<p class="la">{html.escape(m["alternate_roman"])}</p></div></div>\n'
+        )
+    version_title = '<h2 class="version-title">汉传课诵本 · 药师灌顶真言</h2>' + "\n" if alternate else ""
+
     note = (m.get("_body") or "").strip()
     note_html = f'<div class="prose note">{render_md(note, 1)}</div>' if note else ""
     body = f"""
 <main class="page"><article class="wrap">
   <p class="kicker">{html.escape(m["kind"])}</p>
   <h1>{html.escape(m["title"])}</h1>
-  <div class="mantra-block">
+{version_title}  <div class="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
     {''.join(rows)}
   </div>
-  {sheet("出处", m.get("source"))}
+{alternate}  {sheet("出处", m.get("source"))}
   {sheet("作用", m.get("use"))}
   {sheet("缘起", m.get("origin"))}
   {alias_html}
@@ -431,6 +442,7 @@ def main():
         iast = m.get("iast") or ""
         blob = " ".join([
             m["title"], m["summary"], m.get("text", ""), plain_latin(iast), iast,
+            m.get("alternate_text", ""), m.get("alternate_roman", ""),
             " ".join(m.get("aliases") or []),
             fig["title"] if fig else "", m["kind"],
         ])

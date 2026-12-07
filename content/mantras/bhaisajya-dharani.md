@@ -6,7 +6,7 @@ order: 35
 figure: bhaisajya
 summary: 十小咒里的药师咒
 source: |
-  汉字据《诸经日诵集要》十小咒。所依为药师如来灌顶真言，经见唐玄奘译《药师琉璃光如来本愿功德经》，大正藏 T450。转写据释心传对课诵本的汉梵对读。
+  汉传本汉字据《诸经日诵集要》十小咒。所依为药师如来灌顶真言，经见唐玄奘译《药师琉璃光如来本愿功德经》，大正藏 T450。转写据释心传对课诵本的汉梵对读。藏传短咒汉字依藏地常见记音，罗马字记音参照 [FPMT 药师佛咒资料](https://fpmt.org/wp-content/uploads/education/pdfs/Medicine_Buddha_Mantras.pdf)。
 use: |
   按《药师琉璃光如来本愿功德经》与课诵，此真言用于：
 
@@ -17,6 +17,8 @@ aliases:
   - 药师佛心咒
   - 南无薄伽伐帝鞞杀社
   - 喋雅他 嗡 贝堪则 贝堪则
+alternate_text: 喋雅他 嗡 贝堪则 贝堪则 玛哈贝堪则 拉杂萨目嘎喋 梭哈
+alternate_roman: Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha
 iast: |
   namo bhagavate
   bhaiṣajya-guru-vaiḍūrya-prabha-rājāya
@@ -33,4 +35,4 @@ text: |
 
 十小咒之一。药师琉璃光如来名号之后，是「药、药、药生起」。汉字依《诸经日诵集要》。罗马转写依释心传对这份课诵本的汉梵对读。经的公开译本有玄奘译《药师琉璃光如来本愿功德经》。
 
-藏地常念的短读作「喋雅他 嗡 贝堪则 贝堪则 玛哈贝堪则 拉杂萨目嘎喋 梭哈」，比玄奘本多出「玛哈」（大）和「拉杂」（王）两处，是藏译本系统的读法。本站正文收的是汉传课诵的这一份。
+藏传短咒与汉传课诵本同属药师佛咒文传统，两者的记音和句子有所不同。藏传短咒另有增念一个「贝堪则」的读法。

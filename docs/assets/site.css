@@ -284,6 +284,8 @@ a { color: inherit; }
 }
 .mantra-text p { margin: 0; }
 
+.version-title { margin: 1.4rem 0 -0.8rem; font-size: 1rem; font-weight: 500; }
+
 .mantra-block {
   display: grid;
   grid-template-columns: 1fr 1fr;
