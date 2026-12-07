@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>如意宝轮王陀罗尼</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无佛陀耶</p><p class="la">namo buddhaya</p></div><div class="pline"><p class="zh">南无达摩耶</p><p class="la">namo dharmaya</p></div><div class="pline"><p class="zh">南无僧伽耶</p><p class="la">namah samghaya</p></div><div class="pline"><p class="zh">南无观自在菩萨摩诃萨 具大悲心者</p><p class="la">nama aryavalokiteshvaraya bodhisattvaya mahasattvaya maha-karunikaya</p></div><div class="pline"><p class="zh">怛姪他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">唵 斫揭啰伐底 震多末尼 摩诃 钵蹬谜</p><p class="la">om cakra-vartin cinta-mani maha-padme</p></div><div class="pline"><p class="zh">噜噜噜噜 底瑟吒 烁啰阿揭利 沙夜吽 癹莎诃</p><p class="la">ru ru ru ru tishtha jvala akarshaya hum phat svaha</p></div><div class="pline"><p class="zh">唵 钵蹋摩 震多末尼 烁啰吽</p><p class="la">om padma cinta-mani jvala hum</p></div><div class="pline"><p class="zh">唵 钵刺陀 钵亶迷吽</p><p class="la">om vara-da padme hum</p></div>
+    <div class="pline"><p class="zh">南无佛陀耶</p><div class="roman-line"><p class="la">namo buddhaya</p><p class="meaning" hidden>礼敬佛。</p></div></div><div class="pline"><p class="zh">南无达摩耶</p><div class="roman-line"><p class="la">namo dharmaya</p><p class="meaning" hidden>礼敬法。</p></div></div><div class="pline"><p class="zh">南无僧伽耶</p><div class="roman-line"><p class="la">namah samghaya</p><p class="meaning" hidden>礼敬僧。</p></div></div><div class="pline"><p class="zh">南无观自在菩萨摩诃萨 具大悲心者</p><div class="roman-line"><p class="la">nama aryavalokiteshvaraya bodhisattvaya mahasattvaya maha-karunikaya</p><p class="meaning" hidden>礼敬圣观自在菩萨、大菩萨、大悲者。</p></div></div><div class="pline"><p class="zh">怛姪他</p><div class="roman-line"><p class="la">tad yatha</p><p class="meaning" hidden>即说咒曰。</p></div></div><div class="pline"><p class="zh">唵 斫揭啰伐底 震多末尼 摩诃 钵蹬谜</p><div class="roman-line"><p class="la">om cakra-vartin cinta-mani maha-padme</p><p class="meaning" hidden>唵，转轮者、如意宝珠、大莲花。</p></div></div><div class="pline"><p class="zh">噜噜噜噜 底瑟吒 烁啰阿揭利 沙夜吽 癹莎诃</p><div class="roman-line"><p class="la">ru ru ru ru tishtha jvala akarshaya hum phat svaha</p><p class="meaning" hidden>噜噜噜噜，住立，放光，摄引，吽、癹、娑婆诃。</p></div></div><div class="pline"><p class="zh">唵 钵蹋摩 震多末尼 烁啰吽</p><div class="roman-line"><p class="la">om padma cinta-mani jvala hum</p><p class="meaning" hidden>唵，莲花、如意宝珠，放光，吽。</p></div></div><div class="pline"><p class="zh">唵 钵刺陀 钵亶迷吽</p><div class="roman-line"><p class="la">om vara-da padme hum</p><p class="meaning" hidden>唵，施愿的莲花，吽。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>按本页课诵本罗马对读解释可辨词语，音节与断句随版本有所不同。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐义净译《佛说观自在菩萨如意心陀罗尼咒经》，大正藏 T1081。汉字据《诸经日诵集要》。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐义净译《佛说观自在菩萨如意心陀罗尼咒经》，此咒用于随愿成办。课诵把根本咒、心咒、随心咒三段连着念。</p></div></aside>
   
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

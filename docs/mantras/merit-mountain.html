@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>功德宝山神咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无佛陀耶</p><p class="la">namo buddhaya</p></div><div class="pline"><p class="zh">南无达摩耶</p><p class="la">namo dharmaya</p></div><div class="pline"><p class="zh">南无僧伽耶</p><p class="la">namah samghaya</p></div><div class="pline"><p class="zh">唵 悉帝护噜噜 悉都噜</p><p class="la">om shite hu ru ru sindhu ru</p></div><div class="pline"><p class="zh">只利波 吉利婆 悉达哩 布噜哩 娑嚩诃</p><p class="la">kripa kripa siddhani purni svaha</p></div>
+    <div class="pline"><p class="zh">南无佛陀耶</p><div class="roman-line"><p class="la">namo buddhaya</p><p class="meaning" hidden>礼敬佛。</p></div></div><div class="pline"><p class="zh">南无达摩耶</p><div class="roman-line"><p class="la">namo dharmaya</p><p class="meaning" hidden>礼敬法。</p></div></div><div class="pline"><p class="zh">南无僧伽耶</p><div class="roman-line"><p class="la">namah samghaya</p><p class="meaning" hidden>礼敬僧。</p></div></div><div class="pline"><p class="zh">唵 悉帝护噜噜 悉都噜</p><div class="roman-line"><p class="la">om shite hu ru ru sindhu ru</p><p class="meaning" hidden>唵，悉帝护噜噜，悉都噜。</p></div></div><div class="pline"><p class="zh">只利波 吉利婆 悉达哩 布噜哩 娑嚩诃</p><div class="roman-line"><p class="la">kripa kripa siddhani purni svaha</p><p class="meaning" hidden>只利波，吉利婆，悉达哩，布噜哩，娑嚩诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>前三句依三宝名号解释，后两句依课诵音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字据《诸经日诵集要》。释心传对读注明此咒见于《密咒圆因往生集》，大正藏 T1956。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>《诸经日诵集要》列在十小咒中，用来积集功德。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

@@ -48,6 +48,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>往生咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无阿弥多婆夜 哆他伽多夜</p><p class="la">namo amitabhaya tathagataya</p></div><div class="pline"><p class="zh">哆地夜他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">阿弥利都婆毗</p><p class="la">amritodbhave</p></div><div class="pline"><p class="zh">阿弥利哆 悉耽婆毗</p><p class="la">amrita-siddham bhave</p></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰帝</p><p class="la">amrita-vikrante</p></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰多 伽弥腻</p><p class="la">amrita-vikranta-gamini</p></div><div class="pline"><p class="zh">伽伽那 枳多迦利 娑婆诃</p><p class="la">gagana-kirta-kare svaha</p></div>
+    <div class="pline"><p class="zh">南无阿弥多婆夜 哆他伽多夜</p><div class="roman-line"><p class="la">namo amitabhaya tathagataya</p><p class="meaning" hidden>礼敬阿弥陀如来。</p></div></div><div class="pline"><p class="zh">哆地夜他</p><div class="roman-line"><p class="la">tad yatha</p><p class="meaning" hidden>即说咒曰。</p></div></div><div class="pline"><p class="zh">阿弥利都婆毗</p><div class="roman-line"><p class="la">amritodbhave</p><p class="meaning" hidden>甘露所生者。</p></div></div><div class="pline"><p class="zh">阿弥利哆 悉耽婆毗</p><div class="roman-line"><p class="la">amrita-siddham bhave</p><p class="meaning" hidden>甘露成就者。</p></div></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰帝</p><div class="roman-line"><p class="la">amrita-vikrante</p><p class="meaning" hidden>甘露勇进者。</p></div></div><div class="pline"><p class="zh">阿弥利哆 毗迦兰多 伽弥腻</p><div class="roman-line"><p class="la">amrita-vikranta-gamini</p><p class="meaning" hidden>以甘露勇进者。</p></div></div><div class="pline"><p class="zh">伽伽那 枳多迦利 娑婆诃</p><div class="roman-line"><p class="la">gagana-kirta-kare svaha</p><p class="meaning" hidden>广扬名声如虚空者，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>参照<a href="https://www.mantra.com.tw/images/pdf/%E5%98%89%E8%B1%90%E5%87%BA%E7%89%88%E7%A4%BE%EF%BC%9A%E6%9E%97%E5%85%89%E6%98%8E%E6%A2%B5%E6%96%87%E5%BE%80%E7%94%9F%E5%92%92%E8%AC%9B%E7%BE%A9.pdf">《往生咒》梵汉对读讲义</a>，依本页转写整理。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>刘宋求那跋陀罗译《拔一切业障根本得生净土神咒》，大正藏 T368。汉字用现在课诵的分句。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按刘宋求那跋陀罗译《拔一切业障根本得生净土神咒》记载，此咒用于：</p>
 <ul><li>佛住其顶：诵者阿弥陀佛常住其顶，日夜拥护，怨家不得其便。</li><li>现世安稳：现世常得安隐。</li><li>临终往生：临命终时任运往生。</li></ul></div></aside>
@@ -55,6 +58,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

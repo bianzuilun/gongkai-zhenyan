@@ -9,6 +9,11 @@ source: |
   藏传白度母公开持诵本，常见梵文为 oṃ tāre tuttāre ture mama āyuḥ puṇya jñāna puṣṭiṃ kuru svāhā。白度母修法文本存在不同传承版本。
 use: |
   这句咒在藏传白度母传统中用于祈愿增长寿命、福德与智慧。
+meaning_lines: |
+  度母、救度。
+  愿我的寿命、福德与智慧增长。
+meaning_source: |
+  后一句参见[白度母心咒释义](https://calmsleepmantras.com/en/white-tara/)。
 aliases:
   - 白度母咒
   - 白度母心咒

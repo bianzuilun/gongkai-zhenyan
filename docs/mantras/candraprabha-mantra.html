@@ -28,11 +28,12 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>月光菩萨心咒</h1>
-  <div class="mantra-block">
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">深低帝屠苏吒</p><p class="la">shen di di tu su zha</p></div><div class="pline"><p class="zh">阿若密帝乌都吒</p><p class="la">a ruo mi di wu du zha</p></div><div class="pline"><p class="zh">深耆吒</p><p class="la">shen qi zha</p></div><div class="pline"><p class="zh">波赖帝吒</p><p class="la">bo lai di zha</p></div><div class="pline"><p class="zh">耶弥若吒乌都吒</p><p class="la">ye mi ruo zha wu du zha</p></div><div class="pline"><p class="zh">拘罗帝吒耆摩吒</p><p class="la">ju luo di zha qi mo zha</p></div><div class="pline"><p class="zh">娑婆诃</p><p class="la">suo po he</p></div>
+    <div class="pline"><p class="zh">深低帝屠苏吒</p><div class="roman-line"><p class="la">shen di di tu su zha</p></div></div><div class="pline"><p class="zh">阿若密帝乌都吒</p><div class="roman-line"><p class="la">a ruo mi di wu du zha</p></div></div><div class="pline"><p class="zh">深耆吒</p><div class="roman-line"><p class="la">shen qi zha</p></div></div><div class="pline"><p class="zh">波赖帝吒</p><div class="roman-line"><p class="la">bo lai di zha</p></div></div><div class="pline"><p class="zh">耶弥若吒乌都吒</p><div class="roman-line"><p class="la">ye mi ruo zha wu du zha</p></div></div><div class="pline"><p class="zh">拘罗帝吒耆摩吒</p><div class="roman-line"><p class="la">ju luo di zha qi mo zha</p></div></div><div class="pline"><p class="zh">娑婆诃</p><div class="roman-line"><p class="la">suo po he</p></div></div>
   </div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>《日光菩萨月光菩萨陀罗尼》，大正藏 T1160，题注「此咒出观世音菩萨大悲心陀罗尼经」。月光菩萨一段的汉字作「深低帝屠苏吒 阿若密帝乌都吒 深耆吒 波赖帝吒 耶弥若吒乌都吒 拘罗帝吒耆摩吒 娑婆诃」。此咒现存汉译本无梵文，CBETA 亦不附梵字，下面的罗马字母是依汉字记音的音读转写，不是梵文还原。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按 T1160 记载，诵此咒用于：</p>
 <ul><li>除障除病：咒中说，此咒是过去四十恒河沙诸佛所说，为诸行人作拥护，除一切障难、一切恶病痛，成就诸善法，远离一切怖畏。</li><li>系线：诵五遍，取五色线作咒索，系在痛处。</li></ul></div></aside>
@@ -56,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

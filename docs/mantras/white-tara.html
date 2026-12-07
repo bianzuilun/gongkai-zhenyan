@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>白度母心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">嗡 达列 都达列 都列</p><p class="la">om tare tuttare ture</p></div><div class="pline"><p class="zh">玛玛 阿优 布涅 嘉那 布什丁 咕噜 梭哈</p><p class="la">mama ayuh punya jnana pushtim kuru svaha</p></div>
+    <div class="pline"><p class="zh">嗡 达列 都达列 都列</p><div class="roman-line"><p class="la">om tare tuttare ture</p><p class="meaning" hidden>度母、救度。</p></div></div><div class="pline"><p class="zh">玛玛 阿优 布涅 嘉那 布什丁 咕噜 梭哈</p><div class="roman-line"><p class="la">mama ayuh punya jnana pushtim kuru svaha</p><p class="meaning" hidden>愿我的寿命、福德与智慧增长。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>后一句参见<a href="https://calmsleepmantras.com/en/white-tara/">白度母心咒释义</a>。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>藏传白度母公开持诵本，常见梵文为 oṃ tāre tuttāre ture mama āyuḥ puṇya jñāna puṣṭiṃ kuru svāhā。白度母修法文本存在不同传承版本。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>这句咒在藏传白度母传统中用于祈愿增长寿命、福德与智慧。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

@@ -12,6 +12,10 @@ use: |
 
   - 救度怖畏：祈求度脱苦难与怖畏。
   - 成办事情：绿度母以迅速除障、把事情办成为人所称。
+meaning_lines: |
+  度母、救度。
+meaning_source: |
+  [度母二十一颂译注](https://84000.co/pdf-redirect/toh438_84000-praise-to-tara-with-twenty-one-verses-of-homage.pdf)指出，tāre、tuttāre、ture 与度母「救度」的名号有关，各词的语法和含义有不同解释。
 aliases:
   - 嗡达列都达列都列梭哈
   - om tare tuttare ture soha

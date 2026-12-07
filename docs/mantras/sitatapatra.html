@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>大白伞盖佛母心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">吽 玛玛 吽 尼 娑哈</p><p class="la">hum mama hum ni svaha</p></div>
+    <div class="pline"><p class="zh">吽 玛玛 吽 尼 娑哈</p><div class="roman-line"><p class="la">hum mama hum ni svaha</p><p class="meaning" hidden>吽，mama（我、我的），吽、尼、娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字记音参照<a href="https://www.amrtf.org/zh-hant/tnrkk00526%E5%AF%B6%E7%94%9F%E7%99%BE%E6%B3%95%E4%B9%8B%E9%A0%82%E9%AB%BB%E7%99%BD%E5%82%98%E8%93%8B%E5%BD%A9%E5%94%90/">大慈恩译经基金会的白伞盖佛母资料</a>。罗马转写依<a href="https://84000.co/translation/toh592">《甘珠尔》Toh 592 第 1.32 段</a>末句。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>白伞盖陀罗尼在藏传佛教中用于祈求护念、远离怖畏与灾障。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

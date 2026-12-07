@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>观音灵感真言</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 嘛呢叭咪吽</p><p class="la">om mani-padme hum</p></div><div class="pline"><p class="zh">麻曷倪牙纳 积都特巴达</p><p class="la">maha-jnana cittotpada</p></div><div class="pline"><p class="zh">积特些纳 微达哩葛</p><p class="la">cittasya na vitarka</p></div><div class="pline"><p class="zh">萨而斡而塔 卜哩悉塔葛</p><p class="la">sarvartha bhuri-siddhaka</p></div><div class="pline"><p class="zh">纳补啰纳 纳卜哩丢忒班纳</p><p class="la">na purana na pratyutpanna</p></div><div class="pline"><p class="zh">哪麻嚧吉说啰耶 莎诃</p><p class="la">namo lokeshvaraya svaha</p></div>
+    <div class="pline"><p class="zh">唵 嘛呢叭咪吽</p><div class="roman-line"><p class="la">om mani-padme hum</p><p class="meaning" hidden>唵，宝珠、莲花，吽。</p></div></div><div class="pline"><p class="zh">麻曷倪牙纳 积都特巴达</p><div class="roman-line"><p class="la">maha-jnana cittotpada</p></div></div><div class="pline"><p class="zh">积特些纳 微达哩葛</p><div class="roman-line"><p class="la">cittasya na vitarka</p></div></div><div class="pline"><p class="zh">萨而斡而塔 卜哩悉塔葛</p><div class="roman-line"><p class="la">sarvartha bhuri-siddhaka</p></div></div><div class="pline"><p class="zh">纳补啰纳 纳卜哩丢忒班纳</p><div class="roman-line"><p class="la">na purana na pratyutpanna</p></div></div><div class="pline"><p class="zh">哪麻嚧吉说啰耶 莎诃</p><div class="roman-line"><p class="la">namo lokeshvaraya svaha</p><p class="meaning" hidden>礼敬世间自在，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字据《诸经日诵集要》十小咒。转写据释心传对这份课诵本的汉梵对读。这一版没有另写一部未经核对的经号。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>《诸经日诵集要》列在十小咒，题观音灵感真言，用来祈请观世音应声救护。开头六字即六字大明咒。</p></div></aside>
   
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

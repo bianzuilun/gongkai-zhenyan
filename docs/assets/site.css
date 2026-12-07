@@ -339,6 +339,26 @@ a { color: inherit; }
   color: var(--muted);
 }
 
+.meaning-toggle {
+  margin-top: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.meaning-toggle:hover { border-color: var(--cinnabar); }
+.meaning {
+  margin: 0.2rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.meaning[hidden], .meaning-source[hidden] { display: none; }
+.meaning-source { color: var(--faint); font-size: 0.85rem; }
+.meaning p { margin: 0.3rem 0; }
+
 .sheet {
   margin-top: 1.1rem;
   padding: 0.85rem 1rem 0.7rem;
@@ -405,6 +425,7 @@ a { color: inherit; }
 
 @media (max-width: 860px) {
   .mantra-block { grid-template-columns: 1fr; }
+
   .pline { display: block; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
   .top {
     grid-template-columns: minmax(0, 1fr);

@@ -11,6 +11,10 @@ use: |
   按汉地课诵，此名号用于：
 
   - 归敬本师：寺院称念「南无本师释迦牟尼佛」，敬礼此土教主。
+meaning_lines: |
+  礼敬释迦牟尼佛。
+meaning_source: |
+  依本页罗马转写中的 namo（礼敬）与尊名解释。汉字名号可能包含额外称谓。
 aliases:
   - 南无释迦牟尼佛
   - namo shakyamuni

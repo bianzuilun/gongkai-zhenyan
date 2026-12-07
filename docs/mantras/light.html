@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>光明真言</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 阿谟伽 尾卢左曩</p><p class="la">om amogha vairocana</p></div><div class="pline"><p class="zh">摩诃母捺啰 么抳 钵纳么</p><p class="la">mahamudra mani padma</p></div><div class="pline"><p class="zh">入嚩攞 钵啰韈哆野 吽</p><p class="la">jvala pravarttaya hum</p></div>
+    <div class="pline"><p class="zh">唵 阿谟伽 尾卢左曩</p><div class="roman-line"><p class="la">om amogha vairocana</p><p class="meaning" hidden>唵，不空、毗卢遮那。</p></div></div><div class="pline"><p class="zh">摩诃母捺啰 么抳 钵纳么</p><div class="roman-line"><p class="la">mahamudra mani padma</p><p class="meaning" hidden>大印、宝珠、莲花。</p></div></div><div class="pline"><p class="zh">入嚩攞 钵啰韈哆野 吽</p><div class="roman-line"><p class="la">jvala pravarttaya hum</p><p class="meaning" hidden>放光、运转，吽。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写作词语解释；语法及复原本存在不同读法。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐不空译《不空罥索毗卢遮那佛大灌顶光真言》，大正藏 T1002。页上汉字是后来课诵的通行记音，和经本用字略有出入。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐不空译《不空罥索毗卢遮那佛大灌顶光真言》记载，此咒用于：</p>
 <ul><li>净除罪障：听闻此真言，可除灭罪障。</li><li>亡者得光：以真言加持土沙，使亡者得光明、离恶道。</li></ul></div></aside>
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

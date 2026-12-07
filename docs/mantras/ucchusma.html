@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>秽迹金刚短咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 俱噜驮曩 吽 惹</p><p class="la">om krodhana hum jah</p></div>
+    <div class="pline"><p class="zh">唵 俱噜驮曩 吽 惹</p><div class="roman-line"><p class="la">om krodhana hum jah</p><p class="meaning" hidden>唵，忿怒者，吽、惹。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字依汉地通行课诵记音。相关尊格与咒语见唐阿质达霰译《大威力乌枢瑟摩明王经》，大正藏 T1227。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>秽迹金刚也称乌枢瑟摩明王。此处只收通行短咒，不列仪轨。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

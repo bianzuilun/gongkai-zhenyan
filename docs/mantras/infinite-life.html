@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>圣无量寿决定光明王陀罗尼</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 捺摩巴葛瓦帝</p><p class="la">om namo bhagavate</p></div><div class="pline"><p class="zh">阿巴啰密沓 阿优哩阿纳 苏必你实执沓 牒左啰宰也</p><p class="la">aparimita-ayur-jnana-suvinishcita-tejo-rajaya</p></div><div class="pline"><p class="zh">怛塔哿达也 阿啰诃帝 三药三不达也</p><p class="la">tathagataya arhate samyak-sambuddhaya</p></div><div class="pline"><p class="zh">怛你也塔</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">唵 萨哩巴桑斯葛哩 叭哩述沓 达啰马帝</p><p class="la">om sarva-samskara-parishuddha dharmate</p></div><div class="pline"><p class="zh">哿哿捺 桑马兀哿帝</p><p class="la">gagana samudgate</p></div><div class="pline"><p class="zh">莎巴瓦 比述帝</p><p class="la">svabhava vishuddhe</p></div><div class="pline"><p class="zh">马喝捺也 叭哩瓦哩 莎喝</p><p class="la">maha-naya parivari svaha</p></div>
+    <div class="pline"><p class="zh">唵 捺摩巴葛瓦帝</p><div class="roman-line"><p class="la">om namo bhagavate</p><p class="meaning" hidden>唵，礼敬世尊。</p></div></div><div class="pline"><p class="zh">阿巴啰密沓 阿优哩阿纳 苏必你实执沓 牒左啰宰也</p><div class="roman-line"><p class="la">aparimita-ayur-jnana-suvinishcita-tejo-rajaya</p><p class="meaning" hidden>无量寿与智慧、决定光明王。</p></div></div><div class="pline"><p class="zh">怛塔哿达也 阿啰诃帝 三药三不达也</p><div class="roman-line"><p class="la">tathagataya arhate samyak-sambuddhaya</p><p class="meaning" hidden>如来、应供、正等觉。</p></div></div><div class="pline"><p class="zh">怛你也塔</p><div class="roman-line"><p class="la">tad yatha</p><p class="meaning" hidden>即说咒曰。</p></div></div><div class="pline"><p class="zh">唵 萨哩巴桑斯葛哩 叭哩述沓 达啰马帝</p><div class="roman-line"><p class="la">om sarva-samskara-parishuddha dharmate</p><p class="meaning" hidden>唵，一切行清净之法性。</p></div></div><div class="pline"><p class="zh">哿哿捺 桑马兀哿帝</p><div class="roman-line"><p class="la">gagana samudgate</p><p class="meaning" hidden>从虚空生起者。</p></div></div><div class="pline"><p class="zh">莎巴瓦 比述帝</p><div class="roman-line"><p class="la">svabhava vishuddhe</p><p class="meaning" hidden>自性清净者。</p></div></div><div class="pline"><p class="zh">马喝捺也 叭哩瓦哩 莎喝</p><div class="roman-line"><p class="la">maha-naya parivari svaha</p><p class="meaning" hidden>大行及其眷属，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>按本页课诵本对读作参考释义，部分复合词有不同解释。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>宋法天译《佛说大乘圣无量寿决定光明王如来陀罗尼经》，大正藏 T937。汉字据《诸经日诵集要》。转写据释心传对这份课诵本的汉梵对读。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按宋法天译《佛说大乘圣无量寿决定光明王如来陀罗尼经》记载，此咒用于祈求无量寿命与决定光明。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

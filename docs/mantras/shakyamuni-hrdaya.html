@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>释迦牟尼佛心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">嗡 牟尼 牟尼 玛哈牟尼耶 梭哈</p><p class="la">om muni muni mahamunaye svaha</p></div>
+    <div class="pline"><p class="zh">嗡 牟尼 牟尼 玛哈牟尼耶 梭哈</p><div class="roman-line"><p class="la">om muni muni mahamunaye svaha</p><p class="meaning" hidden>圣者、圣者，向大圣者。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>muni 意为圣者，mahāmunaye 指向大圣者。参见<a href="https://visiblemantra.org/shakyamuni.html">释迦牟尼心咒释义</a>。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉藏都公开持诵的心咒。这一版还没有把它系到单一经号上，未逐本核对前不写经号。罗马转写是这句心咒的通行梵文。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>汉藏公开持诵，用来忆念释迦牟尼佛。牟尼，是圣人、寂默者。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

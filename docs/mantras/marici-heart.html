@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>摩利支天心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">娜莫三满多没驮南</p><p class="la">namah samantabuddhanam</p></div><div class="pline"><p class="zh">唵 摩哩唧 娑嚩贺</p><p class="la">om marici svaha</p></div>
+    <div class="pline"><p class="zh">娜莫三满多没驮南</p><div class="roman-line"><p class="la">namah samantabuddhanam</p><p class="meaning" hidden>礼敬一切诸佛。</p></div></div><div class="pline"><p class="zh">唵 摩哩唧 娑嚩贺</p><div class="roman-line"><p class="la">om marici svaha</p><p class="meaning" hidden>唵，摩利支天，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页所列不空译本及其罗马转写，对可辨词语作解释。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐不空译《佛说摩利支天经》，大正藏 T1255b。经中先说长陀罗尼，后说心真言：「娜莫三满多没驮南 唵 摩哩唧 娑嚩贺」。汉字依该本，略去「引」「二合」等注。罗马转写是 namaḥ samantabuddhānāṃ oṃ mārīci svāhā。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《佛说摩利支天经》记载，诵此咒用于：</p>
 <ul><li>隐护：无人能见、能知、能捉、能缚、能害、能欺诳，无人能债其财物。</li><li>离难：王难、贼难、行路难、失道旷野、水火刀兵、鬼神毒药、恶兽毒虫、怨家恶人诸难中，愿常护我。</li></ul></div></aside>
@@ -55,6 +58,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

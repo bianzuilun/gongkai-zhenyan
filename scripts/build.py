@@ -174,6 +174,16 @@ try {{
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }}
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {{
+    meaningButton.addEventListener("click", function () {{
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) {{ item.hidden = expanded; }});
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    }});
+  }}
   if (!button) return;
   button.addEventListener("click", function () {{
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
@@ -211,12 +221,19 @@ def mantra_page(m, figures):
         raise SystemExit(
             f'{m["slug"]}: {len(zh_lines)} Chinese lines, {len(ia_lines)} roman lines'
         )
+    meaning_lines = (m.get("meaning_lines") or "").splitlines()
+    if meaning_lines and len(meaning_lines) != len(ia_lines):
+        raise SystemExit(f'{m["slug"]}: meaning lines do not match mantra lines')
     rows = []
-    for zh, ia in zip(zh_lines, ia_lines):
+    for index, (zh, ia) in enumerate(zip(zh_lines, ia_lines)):
+        line_meaning = (
+            f'<p class="meaning" hidden>{html.escape(meaning_lines[index])}</p>'
+            if meaning_lines and meaning_lines[index].strip() not in ("", "—") else ""
+        )
         rows.append(
             '<div class="pline">'
             f'<p class="zh">{html.escape(zh)}</p>'
-            f'<p class="la">{html.escape(plain_latin(ia))}</p>'
+            f'<div class="roman-line"><p class="la">{html.escape(plain_latin(ia))}</p>{line_meaning}</div>'
             "</div>"
         )
     def sheet(label, text):
@@ -239,18 +256,28 @@ def mantra_page(m, figures):
         )
     version_title = '<h2 class="version-title">汉传课诵本 · 药师灌顶真言</h2>' + "\n" if alternate else ""
 
+    meaning_button = (
+        '<button type="button" class="meaning-toggle" aria-expanded="false" '
+        'aria-controls="mantra-block">显示参考意译</button>\n'
+    ) if meaning_lines else ""
+    meaning_source = (m.get("meaning_source") or "").strip()
+    meaning_source_html = (
+        f'<div class="meaning-source prose" hidden>{render_md(meaning_source, 1)}</div>\n'
+    ) if meaning_source else ""
+
     note = (m.get("_body") or "").strip()
     note_html = f'<div class="prose note">{render_md(note, 1)}</div>' if note else ""
     body = f"""
 <main class="page"><article class="wrap">
   <p class="kicker">{html.escape(m["kind"])}</p>
   <h1>{html.escape(m["title"])}</h1>
-{version_title}  <div class="mantra-block">
+{version_title}{meaning_button}  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
     {''.join(rows)}
   </div>
-{alternate}  {sheet("出处", m.get("source"))}
+{meaning_source_html}{alternate}
+  {sheet("出处", m.get("source"))}
   {sheet("作用", m.get("use"))}
   {sheet("缘起", m.get("origin"))}
   {alias_html}

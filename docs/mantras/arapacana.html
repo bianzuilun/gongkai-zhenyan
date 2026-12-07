@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>文殊心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">嗡 阿 惹 巴 扎 纳 谛</p><p class="la">om a ra pa ca na dhih</p></div>
+    <div class="pline"><p class="zh">嗡 阿 惹 巴 扎 纳 谛</p><div class="roman-line"><p class="la">om a ra pa ca na dhih</p><p class="meaning" hidden>阿、惹、巴、扎、纳是一组字母，谛（dhīḥ）是种子字。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>文殊心咒，汉藏公开持诵。罗马转写是 oṃ a ra pa ca na dhīḥ。八字真言见另一条。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>汉藏公开持诵的文殊心咒，用来祈求智慧。a ra pa ca na 是一组字母，dhīḥ 是种子字。</p></div></aside>
   
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

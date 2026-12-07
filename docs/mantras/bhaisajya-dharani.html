@@ -29,12 +29,15 @@ try {
   <p class="kicker">陀罗尼</p>
   <h1>药师灌顶真言</h1>
 <h2 class="version-title">汉传课诵本 · 药师灌顶真言</h2>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无薄伽伐帝</p><p class="la">namo bhagavate</p></div><div class="pline"><p class="zh">鞞杀社 窭噜薜琉璃 钵刺婆喝啰阇也</p><p class="la">bhaishajya-guru-vaidurya-prabha-rajaya</p></div><div class="pline"><p class="zh">怛他揭多耶 阿啰喝帝 三藐三勃陀耶</p><p class="la">tathagataya arhate samyak-sambuddhaya</p></div><div class="pline"><p class="zh">怛姪他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">唵 鞞杀逝 鞞杀逝 鞞杀社 三没揭帝 莎诃</p><p class="la">om bhaishajye bhaishajye bhaishajya-samudgate svaha</p></div>
+    <div class="pline"><p class="zh">南无薄伽伐帝</p><div class="roman-line"><p class="la">namo bhagavate</p><p class="meaning" hidden>礼敬世尊。</p></div></div><div class="pline"><p class="zh">鞞杀社 窭噜薜琉璃 钵刺婆喝啰阇也</p><div class="roman-line"><p class="la">bhaishajya-guru-vaidurya-prabha-rajaya</p><p class="meaning" hidden>药师、琉璃光王。</p></div></div><div class="pline"><p class="zh">怛他揭多耶 阿啰喝帝 三藐三勃陀耶</p><div class="roman-line"><p class="la">tathagataya arhate samyak-sambuddhaya</p><p class="meaning" hidden>如来、应供、正等觉。</p></div></div><div class="pline"><p class="zh">怛姪他</p><div class="roman-line"><p class="la">tad yatha</p><p class="meaning" hidden>即说咒曰。</p></div></div><div class="pline"><p class="zh">唵 鞞杀逝 鞞杀逝 鞞杀社 三没揭帝 莎诃</p><div class="roman-line"><p class="la">om bhaishajye bhaishajye bhaishajya-samudgate svaha</p><p class="meaning" hidden>唵，药、药，药生起，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>按本页汉传课诵本的罗马转写解释，藏传短咒另有不同句式。</p></div>
 <h2 class="version-title">藏传诵读本 · 药师佛心咒</h2><div class="mantra-block"><p class="block-label">汉字记音</p><p class="block-label">罗马字记音</p><div class="pline"><p class="zh">喋雅他 嗡 贝堪则 贝堪则 玛哈贝堪则 拉杂萨目嘎喋 梭哈</p><p class="la">Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha</p></div></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉传本汉字据《诸经日诵集要》十小咒。所依为药师如来灌顶真言，经见唐玄奘译《药师琉璃光如来本愿功德经》，大正藏 T450。转写据释心传对课诵本的汉梵对读。藏传短咒汉字依藏地常见记音，罗马字记音参照 <a href="https://fpmt.org/wp-content/uploads/education/pdfs/Medicine_Buddha_Mantras.pdf">FPMT 药师佛咒资料</a>。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《药师琉璃光如来本愿功德经》与课诵，此真言用于：</p>
 <ul><li>除病延寿：称药师琉璃光如来名，祈求解除病苦、延长寿命。</li><li>灌顶：课诵称为灌顶真言，祈请药师加持。</li></ul></div></aside>
@@ -57,6 +60,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

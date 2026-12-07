@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>六字大明咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 嘛呢叭咪吽</p><p class="la">om mani padme hum</p></div>
+    <div class="pline"><p class="zh">唵 嘛呢叭咪吽</p><div class="roman-line"><p class="la">om mani padme hum</p><p class="meaning" hidden>宝珠、莲花。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>按 <a href="https://84000.co/post/the-baskets-display-the-origins-of-om-mani-padme-hum">84000 对六字真言的解释</a>，宝珠与莲花的组合也可作为观自在的称谓。唵和吽在传承中还有多种象征解释。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>六字大明咒见《大乘庄严宝王经》。汉字用汉地最常见的一种记音。罗马转写是这六个音节的梵文。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《大乘庄严宝王经》，此六字是观世音菩萨的心咒，持诵用于净除罪障。汉地也用来祈求往生净土。</p></div></aside>
   
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

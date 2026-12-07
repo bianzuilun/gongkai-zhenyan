@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>大随求心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 跋啰跋啰 三跋啰三跋啰</p><p class="la">om bhara bhara sambhara sambhara</p></div><div class="pline"><p class="zh">印捺啰也 尾戍驮𩕳 吽吽</p><p class="la">indriya-vishodhani hum hum</p></div><div class="pline"><p class="zh">嚕嚕左㘑 娑嚩贺</p><p class="la">ruru cale svaha</p></div>
+    <div class="pline"><p class="zh">唵 跋啰跋啰 三跋啰三跋啰</p><div class="roman-line"><p class="la">om bhara bhara sambhara sambhara</p><p class="meaning" hidden>唵，承载、承载，聚集、聚集。</p></div></div><div class="pline"><p class="zh">印捺啰也 尾戍驮𩕳 吽吽</p><div class="roman-line"><p class="la">indriya-vishodhani hum hum</p><p class="meaning" hidden>清净诸根者，吽、吽。</p></div></div><div class="pline"><p class="zh">嚕嚕左㘑 娑嚩贺</p><div class="roman-line"><p class="la">ruru cale svaha</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字依房山石经不空译本，罗马转写参照<a href="https://wisdombox.org/pratisara_ctc.pdf">《大随求陀罗尼》汉梵对读</a>第 2–3 页。相应咒句亦见《普遍光明清净炽盛如意宝印心无能胜大明王大随求陀罗尼经》（大正藏 T1153）卷上。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>不空译本记载受持大随求陀罗尼以祈求护念、离诸怖畏。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

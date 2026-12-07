@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">名号</p>
   <h1>南无当来下生弥勒尊佛</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无当来下生弥勒尊佛</p><p class="la">namo maitreya</p></div>
+    <div class="pline"><p class="zh">南无当来下生弥勒尊佛</p><div class="roman-line"><p class="la">namo maitreya</p><p class="meaning" hidden>礼敬弥勒。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写中的 namo（礼敬）与尊名解释。汉字名号可能包含额外称谓。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>刘宋沮渠京声译《佛说观弥勒菩萨上生兜率天经》，姚秦鸠摩罗什译《佛说弥勒下生成佛经》。罗马转写 namo maitreya 是向弥勒敬礼。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按弥勒上生、下生经，称念此名号用于：</p>
 <ul><li>上生兜率：愿随弥勒生兜率天，听他说法。</li><li>龙华三会：愿在弥勒下生成佛时，于龙华树下的法会中得度。</li></ul></div></aside>
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

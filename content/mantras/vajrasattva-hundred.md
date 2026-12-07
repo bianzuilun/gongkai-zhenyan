@@ -12,6 +12,21 @@ use: |
 
   - 坚固自身：诵百字密语，令观想的自身与金刚萨埵相应而不退失。
   - 忏悔净障：藏传四加行里，以此咒忏悔违犯三昧耶的过失。
+meaning_lines: |
+  唵，金刚萨埵，请护持誓愿。
+  —
+  愿你对我坚固。
+  愿你对我欢喜。
+  —
+  请赐予我一切成就。
+  —
+  —
+  —
+  世尊、一切如来、金刚，请不要舍弃我。
+  愿成金刚。
+  —
+meaning_source: |
+  依本页罗马转写解释可辨的词语；其他音节保留音译。 参照 [FPMT 百字明资料](https://dev.fpmt.org/wp-content/uploads/education/teachings/texts/mantras/Vajrasattva_Mantras.pdf)，该资料所附传统解释并非逐字翻译。
 aliases:
   - 百字明
   - 金刚萨埵百字咒

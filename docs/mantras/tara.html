@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>绿度母心咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">嗡 达列 都达列 都列 梭哈</p><p class="la">om tare tuttare ture svaha</p></div>
+    <div class="pline"><p class="zh">嗡 达列 都达列 都列 梭哈</p><div class="roman-line"><p class="la">om tare tuttare ture svaha</p><p class="meaning" hidden>度母、救度。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p><a href="https://84000.co/pdf-redirect/toh438_84000-praise-to-tara-with-twenty-one-verses-of-homage.pdf">度母二十一颂译注</a>指出，tāre、tuttāre、ture 与度母「救度」的名号有关，各词的语法和含义有不同解释。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>绿度母心咒，藏地与汉地公开持诵。罗马转写是 oṃ tāre tuttāre ture svāhā。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《圣救度佛母二十一种礼赞》与公开持诵，此心咒用于：</p>
 <ul><li>救度怖畏：祈求度脱苦难与怖畏。</li><li>成办事情：绿度母以迅速除障、把事情办成为人所称。</li></ul></div></aside>
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

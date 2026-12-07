@@ -28,11 +28,12 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>大威德明王心咒</h1>
-  <div class="mantra-block">
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 瑟致唎 迦攞噜跛 吽 欠 娑嚩贺</p><p class="la">om shtri kalarupa hum kham svaha</p></div>
+    <div class="pline"><p class="zh">唵 瑟致唎 迦攞噜跛 吽 欠 娑嚩贺</p><div class="roman-line"><p class="la">om shtri kalarupa hum kham svaha</p></div></div>
   </div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>汉字据<a href="https://shimma.info/j50/ta/item_daiitokumyouou.html">东密所传的短真言</a>，罗马一栏按该句作梵文对读。大正藏 T1214《圣阎曼德迦威怒王立成大神验念诵法》也载有字形略异的咒句。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>真言传统以大威德明王表忿怒降伏，取降伏障碍之意。</p></div></aside>
   
@@ -53,6 +54,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

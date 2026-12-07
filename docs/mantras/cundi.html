@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">陀罗尼</p>
   <h1>佛母准提神咒</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无萨哆喃 三藐三菩陀 俱胝喃</p><p class="la">namah saptanam samyak-sambuddha-kotinam</p></div><div class="pline"><p class="zh">怛姪他</p><p class="la">tad yatha</p></div><div class="pline"><p class="zh">唵 折隶主隶 准提 娑婆诃</p><p class="la">om cale cule cunde svaha</p></div>
+    <div class="pline"><p class="zh">南无萨哆喃 三藐三菩陀 俱胝喃</p><div class="roman-line"><p class="la">namah saptanam samyak-sambuddha-kotinam</p><p class="meaning" hidden>礼敬七俱胝正等觉者。</p></div></div><div class="pline"><p class="zh">怛姪他</p><div class="roman-line"><p class="la">tad yatha</p><p class="meaning" hidden>即说咒曰。</p></div></div><div class="pline"><p class="zh">唵 折隶主隶 准提 娑婆诃</p><div class="roman-line"><p class="la">om cale cule cunde svaha</p><p class="meaning" hidden>唵，折隶、主隶、准提，娑婆诃。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页所列不空译本与课诵本，准提等音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐不空译《七俱胝佛母所说准提陀罗尼经》，大正藏 T1076。亦见金刚智译 T1075、地婆诃罗译 T1077。汉字据《诸经日诵集要》。转写据释心传对课诵本的汉梵对读。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按唐译《七俱胝佛母准提陀罗尼经》记载，受持此咒用于：</p>
 <ul><li>净除罪障，增长福慧。</li><li>所求如意，并得护持。</li></ul></div></aside>
@@ -54,6 +57,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

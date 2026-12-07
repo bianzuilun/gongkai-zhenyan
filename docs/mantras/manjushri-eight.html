@@ -28,11 +28,12 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>文殊八字真言</h1>
-  <div class="mantra-block">
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 阿 尾 啰 吽 佉 左 洛</p><p class="la">om a vi ra hum kha ca rah</p></div>
+    <div class="pline"><p class="zh">唵 阿 尾 啰 吽 佉 左 洛</p><div class="roman-line"><p class="la">om a vi ra hum kha ca rah</p></div></div>
   </div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>《大方广菩萨藏文殊师利根本仪轨经》卷四，大正藏 T1191，汉字作「唵阿尾啰吽佉左洛」。同咒亦见 T1184，梵字作 oṃ āḥ vī ra hūṃ kha ca raḥ。本页汉字和转写对着 T1191。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>按《大方广菩萨藏文殊师利根本仪轨经》记载，此咒用于：</p>
 <ul><li>护宅结界：经中说此真言所在之处如佛在世。书写、受持，能护自身、同伴、住处与眷属，并除灾难与病苦。</li><li>净障满愿：经中说忆念持诵可清净重罪，所求诸愿圆满，一切事得安乐。</li></ul></div></aside>
@@ -55,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

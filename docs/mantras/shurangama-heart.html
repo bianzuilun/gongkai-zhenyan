@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">心咒</p>
   <h1>楞严咒心</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">唵 阿那隶 毗舍提 鞞啰 跋阇啰 陀唎</p><p class="la">om anale vishade vira vajradhara</p></div><div class="pline"><p class="zh">槃陀槃陀你 跋阇啰 谤尼泮</p><p class="la">bandha bandhani vajrapani phat</p></div><div class="pline"><p class="zh">虎𤙖 都嚧瓮泮 娑婆诃</p><p class="la">hum trum phat svaha</p></div>
+    <div class="pline"><p class="zh">唵 阿那隶 毗舍提 鞞啰 跋阇啰 陀唎</p><div class="roman-line"><p class="la">om anale vishade vira vajradhara</p><p class="meaning" hidden>唵，阿那隶、毗舍提、鞞啰，金刚持者。</p></div></div><div class="pline"><p class="zh">槃陀槃陀你 跋阇啰 谤尼泮</p><div class="roman-line"><p class="la">bandha bandhani vajrapani phat</p><p class="meaning" hidden>缚、缚持者，金刚手，泮。</p></div></div><div class="pline"><p class="zh">虎𤙖 都嚧瓮泮 娑婆诃</p><div class="roman-line"><p class="la">hum trum phat svaha</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写解释可辨的词语；其他音节保留音译。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐般剌密帝译《大佛顶如来密因修证了义诸菩萨万行首楞严经》卷七，大正藏 T945。此处依汉传课诵通行本记音，罗马字是本站此前采用的对读版本，原始复原来源尚未记录。另有<a href="https://chulangnghiem.com/wp-content/uploads/2017/08/mahapratyangira.pdf">对读资料</a>将「跋阇啰陀唎」写作 vajra-dhare，版本间字形有差异。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>《楞严经》卷七称楞严咒为咒心，叙述其护念与除障意义。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";

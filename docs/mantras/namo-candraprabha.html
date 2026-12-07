@@ -28,11 +28,14 @@ try {
 <main class="page"><article class="wrap">
   <p class="kicker">名号</p>
   <h1>南无月光遍照菩萨</h1>
-  <div class="mantra-block">
+<button type="button" class="meaning-toggle" aria-expanded="false" aria-controls="mantra-block">显示参考意译</button>
+  <div class="mantra-block" id="mantra-block">
     <p class="block-label">汉字</p>
     <p class="block-label">罗马转写</p>
-    <div class="pline"><p class="zh">南无月光遍照菩萨</p><p class="la">namo candraprabhaya</p></div>
+    <div class="pline"><p class="zh">南无月光遍照菩萨</p><div class="roman-line"><p class="la">namo candraprabhaya</p><p class="meaning" hidden>礼敬月光。</p></div></div>
   </div>
+<div class="meaning-source prose" hidden><p>依本页罗马转写中的 namo（礼敬）与尊名解释。汉字名号可能包含额外称谓。</p></div>
+
   <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐玄奘译《药师琉璃光如来本愿功德经》列月光遍照为上首菩萨。罗马转写 namo candraprabhāya 是向月光敬礼。</p></div></aside>
   <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>药师法会和课诵里，与日光菩萨、药师佛名号一起称念。</p></div></aside>
   
@@ -53,6 +56,16 @@ try {
     if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
   }
   paint();
+  var meaningButton = document.querySelector(".meaning-toggle");
+  if (meaningButton) {
+    meaningButton.addEventListener("click", function () {
+      var meanings = document.querySelectorAll(".meaning, .meaning-source");
+      var expanded = meaningButton.getAttribute("aria-expanded") === "true";
+      meanings.forEach(function (item) { item.hidden = expanded; });
+      meaningButton.setAttribute("aria-expanded", String(!expanded));
+      meaningButton.textContent = expanded ? "显示参考意译" : "隐藏参考意译";
+    });
+  }
   if (!button) return;
   button.addEventListener("click", function () {
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
