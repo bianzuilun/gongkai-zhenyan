@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楞严咒心 · 公开真言</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+} catch (e) {}
+</script>
+
+</head>
+<body data-base="../">
+<header class="top">
+  <a class="brand" href="../index.html">公开真言<small>普传 · 结缘</small></a>
+  <nav class="nav"><a href="../mantras/index.html" aria-current="page">咒</a><a href="../figures/index.html">佛菩萨与护法</a><a href="../guide.html">读法</a><a href="../structure.html">结构</a><a href="../roadmap.html">路线</a><button type="button" class="theme" id="theme-toggle">纸本</button></nav>
+  <form class="search" role="search" action="#" onsubmit="return false">
+    <input type="search" placeholder="搜咒名、佛菩萨或转写" autocomplete="off" enterkeyhint="search">
+    <div class="results" hidden></div>
+  </form>
+</header>
+
+<main class="page"><article class="wrap">
+  <p class="kicker">心咒</p>
+  <h1>楞严咒心</h1>
+  <div class="mantra-block">
+    <p class="block-label">汉字</p>
+    <p class="block-label">罗马转写</p>
+    <div class="pline"><p class="zh">唵 阿那隶 毗舍提 鞞啰 跋阇啰 陀唎</p><p class="la">om anale vishade vira vajradhara</p></div><div class="pline"><p class="zh">槃陀槃陀你 跋阇啰 谤尼泮</p><p class="la">bandha bandhani vajrapani phat</p></div><div class="pline"><p class="zh">虎𤙖 都嚧瓮泮 娑婆诃</p><p class="la">hum trum phat svaha</p></div>
+  </div>
+  <aside class="sheet"><p class="block-label">出处</p><div class="prose"><p>唐般剌密帝译《大佛顶如来密因修证了义诸菩萨万行首楞严经》卷七，大正藏 T945。此处依汉传课诵通行本记音，罗马字按通行梵文复原对读。</p></div></aside>
+  <aside class="sheet"><p class="block-label">作用</p><div class="prose"><p>《楞严经》卷七称楞严咒为咒心，叙述其护念与除障意义。</p></div></aside>
+  
+  <p class="aliases">其他叫法 <span>楞严咒心</span><span>楞严心咒</span></p>
+  <p class="meta">所属 <a href="../figures/shakyamuni.html">释迦牟尼佛</a></p>
+  <div class="prose note"><p>咒心是长篇楞严咒中的一段，课诵本用字和咒音复原存在异本。本页罗马转写是对读参考。</p></div>
+</article></main>
+
+<footer class="foot"><div class="wrap">咒文取自公开经典和汉传课诵。罗马转写用来跟汉字对读。本站不写需要灌顶的修法。</div></footer>
+<script src="../assets/search.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  function paint() {
+    var theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if (button) button.textContent = theme === "light" ? "夜读" : "纸本";
+  }
+  paint();
+  if (!button) return;
+  button.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
